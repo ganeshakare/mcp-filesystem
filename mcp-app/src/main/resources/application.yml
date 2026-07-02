@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: mcp-app
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+
+    mcp:
+      client:
+        stdio:
+          connections:          # <-- was "servers", must be "connections"
+            filesystem:
+              command: "cmd.exe"
+              args:
+                - "/c"
+                - "npx"
+                - "-y"
+                - "@modelcontextprotocol/server-filesystem"
+                - "C:\\test"
+
+server:
+  port: 8083
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG
+    org.springframework.ai.mcp: DEBUG
+    io.modelcontextprotocol: DEBUG
